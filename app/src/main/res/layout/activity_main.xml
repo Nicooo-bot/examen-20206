@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú principal: LinearLayout con Texts y Buttons -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="24dp"
+    android:gravity="center_horizontal"
+    android:background="@color/verde_claro">
+
+    <TextView
+        android:id="@+id/tvBienvenida"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="¡Bienvenido a Campo Fresco!"
+        android:textSize="22sp"
+        android:textStyle="bold"
+        android:textColor="@color/verde"
+        android:layout_marginBottom="24dp" />
+
+    <Button android:id="@+id/btnOfertas" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="VER OFERTAS Y PRODUCTOS"
+        android:backgroundTint="@color/verde" android:textColor="@color/blanco" />
+
+    <Button android:id="@+id/btnPedido" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="REALIZAR PEDIDO"
+        android:backgroundTint="@color/verde" android:textColor="@color/blanco"
+        android:layout_marginTop="12dp" />
+
+    <Button android:id="@+id/btnMapa" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="UBICACIÓN GPS / RETIRO"
+        android:backgroundTint="@color/verde" android:textColor="@color/blanco"
+        android:layout_marginTop="12dp" />
+
+    <Button android:id="@+id/btnSensores" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="SENSORES"
+        android:backgroundTint="@color/verde" android:textColor="@color/blanco"
+        android:layout_marginTop="12dp" />
+
+    <Button android:id="@+id/btnHistorial" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="MIS PEDIDOS"
+        android:backgroundTint="@color/verde" android:textColor="@color/blanco"
+        android:layout_marginTop="12dp" />
+
+    <Button android:id="@+id/btnSalir" android:layout_width="match_parent"
+        android:layout_height="wrap_content" android:text="CERRAR SESIÓN"
+        android:backgroundTint="@android:color/holo_red_dark"
+        android:textColor="@color/blanco"
+        android:layout_marginTop="24dp" />
+</LinearLayout>

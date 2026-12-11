@@ -43,8 +43,7 @@ public class SensoresActivity extends AppCompatActivity implements SensorEventLi
     public void onSensorChanged(SensorEvent event) {
         if (event.sensor.getType() == Sensor.TYPE_ACCELEROMETER) {
             tvAcelerometro.setText(String.format(
-                    "Acelerómetro:
-X: %.2f  Y: %.2f  Z: %.2f",
+                    "Acelerómetro:\nX: %.2f  Y: %.2f  Z: %.2f",
                     event.values[0], event.values[1], event.values[2]));
         } else if (event.sensor.getType() == Sensor.TYPE_LIGHT) {
             tvLuz.setText(String.format("Sensor de luz: %.1f lx", event.values[0]));

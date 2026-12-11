@@ -55,8 +55,11 @@ public class OfertasActivity extends AppCompatActivity {
                                 ? doc.getDouble("precioOferta")
                                 : 0.0;
 
-                        // Cambia este recurso por un drawable de tu carpeta res/drawable si lo deseas
-                        int imagenResId = android.R.drawable.ic_menu_gallery;
+                        // La imagen se busca en res/drawable con el nombre del campo "imagen"
+                        // (o con el nombre del producto si no existe). Ej: tomate.png
+                        String claveImagen = doc.getString("imagen");
+                        if (claveImagen == null || claveImagen.trim().isEmpty()) claveImagen = nombre;
+                        int imagenResId = obtenerImagen(claveImagen);
 
                         listaProductos.add(new Producto(id, nombre, precio, precioOferta, imagenResId));
                     }
@@ -66,5 +69,14 @@ public class OfertasActivity extends AppCompatActivity {
                 .addOnFailureListener(e ->
                         Toast.makeText(this, "Error al cargar ofertas: " + e.getMessage(), Toast.LENGTH_LONG).show()
                 );
+    }
+
+    // Devuelve el drawable con ese nombre, o un ícono por defecto si no existe
+    private int obtenerImagen(String clave) {
+        if (clave == null) return android.R.drawable.ic_menu_gallery;
+        String nombreRecurso = java.text.Normalizer.normalize(clave.trim().toLowerCase(), java.text.Normalizer.Form.NFD)
+                .replaceAll("[^a-z0-9_]", "");
+        int resId = getResources().getIdentifier(nombreRecurso, "drawable", getPackageName());
+        return resId != 0 ? resId : android.R.drawable.ic_menu_gallery;
     }
 }

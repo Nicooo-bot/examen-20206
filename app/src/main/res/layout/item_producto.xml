@@ -20,6 +20,7 @@
             android:id="@+id/imgProducto"
             android:layout_width="72dp"
             android:layout_height="72dp"
+            android:scaleType="centerCrop"
             android:contentDescription="Imagen del producto" />
 
         <LinearLayout

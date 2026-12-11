@@ -47,7 +47,7 @@ public class PedidoActivity extends AppCompatActivity {
         btnConfirmar.setOnClickListener(v -> confirmarPedido());
     }
 
-    // Los productos del Spinner vienen de la colección "Productos" de Firestore
+    // Los productos del spinner vienen de la colección "Productos" de Firestore
     private void cargarSpinner() {
         db.collection("Productos").get()
                 .addOnSuccessListener(snapshots -> {

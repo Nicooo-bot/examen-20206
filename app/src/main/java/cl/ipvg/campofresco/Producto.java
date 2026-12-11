@@ -1,12 +1,13 @@
-package com.example.campofresco;
+package cl.ipvg.campofresco;
 
-// Modelo de datos de un producto agrícola
+// Modelo de datos de un producto (Firestore)
 public class Producto {
-    private int id;
-    private String nombre;
-    private double precio;
-    private double precioOferta;
-    private int imagenResId;
+
+    private final int id;
+    private final String nombre;
+    private final double precio;
+    private final double precioOferta;
+    private final int imagenResId;
 
     public Producto(int id, String nombre, double precio, double precioOferta, int imagenResId) {
         this.id = id;
@@ -17,8 +18,12 @@ public class Producto {
     }
 
     public int getId() { return id; }
+
     public String getNombre() { return nombre; }
+
     public double getPrecio() { return precio; }
+
     public double getPrecioOferta() { return precioOferta; }
+
     public int getImagenResId() { return imagenResId; }
 }

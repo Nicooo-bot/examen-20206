@@ -14,7 +14,7 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="TU_API_KEY_DE_GOOGLE_MAPS_AQUI" />
+            android:value="AIzaSyANrFP8PZ2ffwEDOpNAhIx_kVvHYgYY75M" />
 
         <activity android:name=".LoginActivity" android:exported="true">
             <intent-filter>
@@ -28,5 +28,6 @@
         <activity android:name=".MapaActivity" />
         <activity android:name=".SensoresActivity" />
         <activity android:name=".HistorialPedidosActivity" />
+
     </application>
 </manifest>

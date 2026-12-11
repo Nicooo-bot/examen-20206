@@ -1,16 +1,23 @@
-package com.example.campofresco;
+package cl.ipvg.campofresco;
 
-import android.database.Cursor;
 import android.os.Bundle;
 import android.widget.ArrayAdapter;
 import android.widget.ListView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.firebase.Timestamp;
+import com.google.firebase.firestore.FirebaseFirestore;
+import com.google.firebase.firestore.Query;
+import com.google.firebase.firestore.QueryDocumentSnapshot;
+
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
-// Muestra los pedidos guardados en la base de datos SQLite
+// Muestra los pedidos guardados en Firestore
 public class HistorialPedidosActivity extends AppCompatActivity {
 
     @Override
@@ -19,17 +26,33 @@ public class HistorialPedidosActivity extends AppCompatActivity {
         setContentView(R.layout.activity_historial);
 
         ListView listView = findViewById(R.id.listHistorial);
-        DBHelper db = new DBHelper(this);
-        Cursor c = db.obtenerPedidos();
-
         List<String> pedidos = new ArrayList<>();
-        while (c.moveToNext()) {
-            pedidos.add("#" + c.getInt(0) + " - " + c.getString(1) + ": "
-                    + c.getInt(3) + " x " + c.getString(2) + " (" + c.getString(4) + ")");
-        }
-        c.close();
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this,
+                android.R.layout.simple_list_item_1, pedidos);
+        listView.setAdapter(adapter);
 
-        listView.setAdapter(new ArrayAdapter<>(this,
-                android.R.layout.simple_list_item_1, pedidos));
+        SimpleDateFormat formato = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
+
+        FirebaseFirestore.getInstance().collection("Pedidos")
+                .orderBy("fecha", Query.Direction.DESCENDING)
+                .get()
+                .addOnSuccessListener(snapshots -> {
+                    pedidos.clear();
+                    int numero = snapshots.size();
+                    for (QueryDocumentSnapshot doc : snapshots) {
+                        Long cantidad = doc.getLong("cantidad");
+                        Timestamp fecha = doc.getTimestamp("fecha");
+                        pedidos.add("#" + numero-- + " - " + doc.getString("cliente") + ": "
+                                + (cantidad != null ? cantidad : 0) + " x " + doc.getString("producto")
+                                + (fecha != null ? " (" + formato.format(fecha.toDate()) + ")" : ""));
+                    }
+                    adapter.notifyDataSetChanged();
+                    if (pedidos.isEmpty()) {
+                        Toast.makeText(this, "Aún no hay pedidos", Toast.LENGTH_SHORT).show();
+                    }
+                })
+                .addOnFailureListener(e ->
+                        Toast.makeText(this, "Error al cargar historial: " + e.getMessage(),
+                                Toast.LENGTH_LONG).show());
     }
 }

@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "186592811773",
+    "project_id": "campofresco",
+    "storage_bucket": "campofresco.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:186592811773:android:b11a7aa38c76f267f7fc94",
+        "android_client_info": {
+          "package_name": "cl.ipvg.campofresco"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBWKtDNl223MUgRpmFQ-Nf8-w5kO8RaBes"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

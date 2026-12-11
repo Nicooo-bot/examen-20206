@@ -1,4 +1,4 @@
-package com.example.campofresco;
+package cl.ipvg.campofresco;
 
 import android.content.ContentValues;
 import android.content.Context;
